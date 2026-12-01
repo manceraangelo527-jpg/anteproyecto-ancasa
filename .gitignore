@@ -6,3 +6,4 @@ partidas_guardadas/
 venv/
 game/.DS_Store
 game/assets/.DS_Store
+.DS_Store

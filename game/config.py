@@ -1,4 +1,5 @@
 import os
+import sys
 
 # Dimensiones de ventana y pantalla dividida
 ANCHO = 1000
@@ -8,7 +9,12 @@ ALTO_CAJA = 230
 FPS = 60
 
 # Rutas de recursos multimedia
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+if getattr(sys, 'frozen', False): 
+    # Si está corriendo como ejecutable empaquetado por PyInstaller 
+    BASE_DIR = sys._MEIPASS if hasattr(sys, '_MEIPASS') else os.path.dirname(sys.executable) 
+else: 
+    # Si está corriendo en desarrollo normal 
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 IMG_DIR = os.path.join(BASE_DIR, "assets", "IMGs")
 SND_DIR = os.path.join(BASE_DIR, "assets", "sounds")
 
