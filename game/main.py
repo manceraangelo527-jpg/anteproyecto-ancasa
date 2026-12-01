@@ -21,6 +21,7 @@ class JuegoPokemon:
             guardado = cargar_partida()
             if guardado and "estado" in guardado:
                 self.estado = guardado["estado"]
+                self.ui.vida_jugador_visual = float(self.estado.get("vida", 100))
                 escena_inicial = guardado.get("escena_actual_id", self.estado.get("checkpoint") or "intro_1")
             else:
                 self.estado = crear_estado_inicial()
@@ -35,7 +36,6 @@ class JuegoPokemon:
         self.mostrar_opciones = False
         self.input_nombre = None
 
-        self.boton_guardar = pygame.Rect(ANCHO - 135, 10, 120, 32)
         self.boton_guardar = pygame.Rect(ANCHO - 260, 10, 115, 32)
         self.boton_cargar = pygame.Rect(ANCHO - 135, 10, 120, 32)
 
@@ -83,7 +83,7 @@ class JuegoPokemon:
         self.indice_archivo_seleccionado = 0
         self.ventana_cargar_abierta = True
 
-    def cargar_escena(self, id_escena):
+    def cargar_escena(self, id_escena, evitar_autosave=False):
         self.escena_actual_id = id_escena
         self.mostrar_opciones = False
         self.indice_seleccionado = 0
@@ -91,7 +91,8 @@ class JuegoPokemon:
 
         if "checkpoint" in datos:
             self.estado["checkpoint"] = datos["checkpoint"]
-            self.ejecutar_guardado(es_autosave=True)
+            if not evitar_autosave:
+                self.ejecutar_guardado(es_autosave=True)
 
         if "enemigo" in datos:
             nom_e, v_e, max_e = datos["enemigo"]
