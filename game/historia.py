@@ -203,7 +203,7 @@ def obtener_escena(id_escena, estado):
             "checkpoint": "pueblo_1",
             "fondo": "fondo_pueblo_noche.png",
             "sprite_jugador": "caballero_espalda.png",
-            "sprite_enemigo": "posadero_frente.png",
+            "sprite_enemigo": "fondo_trasparente.png",
             "musica": "tema_pueblo.mp3",
             "paginas": [
                 "para este nivel debes de quedar con al menos 10 monedas",
@@ -231,7 +231,7 @@ def obtener_escena(id_escena, estado):
         "pueblo_2": {
             "fondo": "fondo_pueblo_dia.png",
             "sprite_jugador": "caballero_espalda.png",
-            "sprite_enemigo": "mercados_frente.png",
+            "sprite_enemigo": "fondo_trasparente.png",
             "paginas": [
                 "al amanecer debes ir a comprar comida, a donde compras?",
                 f"{n} encuentra 3 mercados, en cual compras?"
