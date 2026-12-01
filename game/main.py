@@ -179,7 +179,7 @@ class JuegoPokemon:
             self.audio.reproducir_efecto(opcion["efecto"])
 
         if "dano_jugador" in opcion:
-            self.estado["vida"] -= opcion["dano_jugador"]
+            self.estado["vida"] -= opcion["daño_jugador"]
             self.ui.activar_golpe_jugador()
 
         if "curar_jugador" in opcion:
@@ -187,7 +187,7 @@ class JuegoPokemon:
             self.ui.activar_curacion()
 
         if "dano_enemigo" in opcion:
-            self.estado["enemigo_vida"] -= opcion["dano_enemigo"]
+            self.estado["enemigo_vida"] -= opcion["daño_enemigo"]
             self.ui.activar_golpe_enemigo()
 
         if "fijar_enemigo_vida" in opcion:
